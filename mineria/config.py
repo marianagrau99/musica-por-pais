@@ -29,12 +29,17 @@ def ruta_sql(nombre):
 
 
 def conectar():
+    # Creamos las carpetas que usa DuckDB.
     for carpeta in [CLEAN_DIR, VISTAS_DIR, TEMP_DIR]:
         carpeta.mkdir(parents=True, exist_ok=True)
 
+    # Abrimos la conexión y configuramos la memoria y la zona horaria.
     con = duckdb.connect()
     con.execute("SET memory_limit = '4GB'")
     con.execute("SET TimeZone = 'UTC'")
+
+    # Indicamos dónde puede guardar archivos temporales DuckDB.
     ruta_temp = TEMP_DIR.as_posix().replace("'", "''")
     con.execute(f"SET temp_directory = '{ruta_temp}'")
+
     return con
